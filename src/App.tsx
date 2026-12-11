@@ -15,10 +15,10 @@ import { BackToTop } from './components/BackToTop';
 export default function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#070B14] dark:text-slate-100">
+      <div className="min-h-screen bg-white text-slate-900 transition-colors duration-200 dark:bg-[#050811] dark:text-slate-100">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>

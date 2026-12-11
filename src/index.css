@@ -14,7 +14,7 @@
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
   code, pre, .font-mono {
@@ -22,10 +22,24 @@
   }
 }
 
+/* Subtle architectural grid texture for hero canvas */
+.bg-editorial-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+.dark .bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+}
+
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -45,10 +59,15 @@
   animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
 }
 
+.animate-hero-in-delay-3 {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-in,
   .animate-hero-in-delay-1,
-  .animate-hero-in-delay-2 {
+  .animate-hero-in-delay-2,
+  .animate-hero-in-delay-3 {
     animation: none;
   }
 }
