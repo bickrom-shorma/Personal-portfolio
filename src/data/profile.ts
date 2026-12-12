@@ -20,9 +20,9 @@ export const PROFILE = {
     department: 'Software Engineering',
     degree: 'BSc in Software Engineering',
     fullDegree: 'Bachelor of Science (BSc) in Software Engineering',
-    session: '2024–2027',
+    session: '2024 – 2027',
     expectedGraduation: '2027',
-    cgpa: '3.70',
+    cgpa: '3.66',
     cgpaScale: '4.00',
   },
 } as const;
