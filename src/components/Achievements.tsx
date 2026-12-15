@@ -212,17 +212,17 @@ export function Achievements() {
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {CODING_PROFILES.map((profile, idx) => (
               <Reveal key={profile.id} delayMs={idx * 65} className="flex">
-                <article className="group flex h-full w-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/[0.03] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/45 hover:bg-white hover:shadow-md hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-[#0B1120] dark:shadow-black/20 dark:hover:border-blue-400/50 dark:hover:bg-[#0F172A] dark:hover:shadow-black/40">
+                <article className="group flex h-full w-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/[0.03] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/45 hover:bg-slate-50/50 hover:shadow-md hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-[#0B1120] dark:shadow-black/20 dark:hover:border-blue-400/50 dark:hover:bg-[#0F172A] dark:hover:shadow-black/40">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-900 transition-colors duration-200 group-hover:border-blue-500/35 group-hover:bg-blue-50/70 dark:border-slate-800 dark:bg-[#050811] dark:text-white dark:group-hover:border-blue-400/35 dark:group-hover:bg-[#16213B]">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-900 transition-colors duration-200 group-hover:border-blue-500/35 group-hover:bg-blue-50/80 group-hover:text-blue-700 dark:border-slate-800 dark:bg-[#050811] dark:text-white dark:group-hover:border-blue-400/40 dark:group-hover:bg-[#16213B] dark:group-hover:text-white">
                         <PlatformLogo id={profile.id} />
                       </div>
                       <div>
-                        <h4 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                        <h4 className="font-display text-lg font-bold text-slate-900 transition-colors duration-150 group-hover:text-slate-950 dark:text-white dark:group-hover:text-white">
                           {profile.platform}
                         </h4>
-                        <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                        <p className="font-mono text-xs text-slate-500 transition-colors duration-150 group-hover:text-slate-600 dark:text-slate-400 dark:group-hover:text-slate-300">
                           @{profile.handle}
                         </p>
                       </div>
@@ -235,7 +235,7 @@ export function Achievements() {
                         href={profile.profileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2 text-sm font-semibold text-slate-800 transition-all duration-150 hover:border-blue-500/50 hover:bg-blue-50/80 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-[#050811] dark:text-slate-100 dark:hover:border-blue-400/50 dark:hover:bg-[#16213B] dark:hover:text-white"
+                        className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2 text-sm font-semibold text-slate-800 transition-all duration-150 hover:border-blue-500/50 hover:bg-blue-50/90 hover:text-blue-700 focus-visible:border-blue-500 focus-visible:bg-blue-50/90 focus-visible:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-100/80 active:text-blue-800 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-[#050811] dark:text-slate-100 dark:hover:border-blue-400/60 dark:hover:bg-[#16213B] dark:hover:text-white dark:focus-visible:border-blue-400 dark:focus-visible:bg-[#16213B] dark:focus-visible:text-white dark:active:bg-[#1E293B] dark:active:text-white"
                       >
                         <span>Visit Profile</span>
                         <ArrowUpRight className="h-4 w-4 opacity-75" aria-hidden="true" />
