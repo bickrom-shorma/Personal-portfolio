@@ -13,6 +13,7 @@ export interface CodingProfileItem {
   id: 'leetcode' | 'codeforces' | 'codechef';
   platform: string;
   handle: string;
+  description: string;
   profileUrl: string;
 }
 
@@ -66,18 +67,24 @@ export const CODING_PROFILES: CodingProfileItem[] = [
     id: 'leetcode',
     platform: 'LeetCode',
     handle: 'bickrom55',
+    description:
+      'Practice coding problems and improve algorithmic problem-solving skills.',
     profileUrl: 'https://leetcode.com/u/bickrom55/',
   },
   {
     id: 'codeforces',
     platform: 'Codeforces',
     handle: 'ZeroTrace_7',
+    description:
+      'Participate in competitive programming contests and strengthen problem-solving abilities.',
     profileUrl: 'https://codeforces.com/profile/ZeroTrace_7',
   },
   {
     id: 'codechef',
     platform: 'CodeChef',
     handle: 'kalvairabh',
+    description:
+      'Explore competitive programming challenges and develop programming skills.',
     profileUrl: 'https://www.codechef.com/users/kalvairabh',
   },
 ];
