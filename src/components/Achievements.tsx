@@ -9,13 +9,55 @@ import {
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
+const PLATFORM_STYLES: Record<
+  CodingProfileItem['id'],
+  {
+    topBar: string;
+    aura: string;
+    cardHover: string;
+    logoFrameHover: string;
+    linkHover: string;
+  }
+> = {
+  leetcode: {
+    topBar: 'bg-gradient-to-r from-amber-500/0 via-amber-500 to-orange-500/0',
+    aura: 'bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.11),transparent_65%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(251,146,60,0.15),transparent_65%)]',
+    cardHover:
+      'hover:border-amber-500/50 hover:shadow-[0_14px_32px_-12px_rgba(245,158,11,0.18)] dark:hover:border-amber-400/55 dark:hover:shadow-[0_16px_38px_-12px_rgba(245,158,11,0.20)]',
+    logoFrameHover:
+      'group-hover:border-amber-500/45 group-hover:bg-amber-50/80 dark:group-hover:border-amber-400/50 dark:group-hover:bg-[#1C1710]',
+    linkHover:
+      'hover:border-amber-500/55 hover:bg-amber-50/80 hover:text-amber-800 focus-visible:border-amber-500 focus-visible:bg-amber-50/80 focus-visible:text-amber-800 active:bg-amber-100/80 active:text-amber-900 dark:hover:border-amber-400/60 dark:hover:bg-[#1F1810] dark:hover:text-amber-200 dark:focus-visible:border-amber-400 dark:focus-visible:bg-[#1F1810] dark:focus-visible:text-amber-200 dark:active:bg-[#292015] dark:active:text-amber-100',
+  },
+  codeforces: {
+    topBar: 'bg-gradient-to-r from-blue-600/0 via-blue-500 to-sky-400/0',
+    aura: 'bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.11),transparent_65%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.17),transparent_65%)]',
+    cardHover:
+      'hover:border-blue-500/50 hover:shadow-[0_14px_32px_-12px_rgba(37,99,235,0.18)] dark:hover:border-blue-400/55 dark:hover:shadow-[0_16px_38px_-12px_rgba(59,130,246,0.22)]',
+    logoFrameHover:
+      'group-hover:border-blue-500/45 group-hover:bg-blue-50/80 dark:group-hover:border-blue-400/50 dark:group-hover:bg-[#111D35]',
+    linkHover:
+      'hover:border-blue-500/55 hover:bg-blue-50/85 hover:text-blue-700 focus-visible:border-blue-500 focus-visible:bg-blue-50/85 focus-visible:text-blue-700 active:bg-blue-100/80 active:text-blue-800 dark:hover:border-blue-400/60 dark:hover:bg-[#111D35] dark:hover:text-blue-200 dark:focus-visible:border-blue-400 dark:focus-visible:bg-[#111D35] dark:focus-visible:text-blue-200 dark:active:bg-[#172645] dark:active:text-blue-100',
+  },
+  codechef: {
+    topBar: 'bg-gradient-to-r from-red-500/0 via-red-500 to-rose-500/0',
+    aura: 'bg-[radial-gradient(circle_at_top_right,rgba(239,68,68,0.10),transparent_65%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(248,113,113,0.15),transparent_65%)]',
+    cardHover:
+      'hover:border-red-500/50 hover:shadow-[0_14px_32px_-12px_rgba(239,68,68,0.18)] dark:hover:border-red-400/55 dark:hover:shadow-[0_16px_38px_-12px_rgba(239,68,68,0.20)]',
+    logoFrameHover:
+      'group-hover:border-red-500/45 group-hover:bg-red-50/80 dark:group-hover:border-red-400/50 dark:group-hover:bg-[#231217]',
+    linkHover:
+      'hover:border-red-500/55 hover:bg-red-50/80 hover:text-red-700 focus-visible:border-red-500 focus-visible:bg-red-50/80 focus-visible:text-red-700 active:bg-red-100/80 active:text-red-800 dark:hover:border-red-400/60 dark:hover:bg-[#231217] dark:hover:text-red-200 dark:focus-visible:border-red-400 dark:focus-visible:bg-[#231217] dark:focus-visible:text-red-200 dark:active:bg-[#2E181E] dark:active:text-red-100',
+  },
+};
+
 function PlatformLogo({ id }: { id: CodingProfileItem['id'] }) {
   switch (id) {
     case 'leetcode':
       return (
         <svg
           viewBox="0 0 24 24"
-          className="h-7 w-7"
+          className="h-8 w-8"
           fill="none"
           aria-hidden="true"
         >
@@ -33,7 +75,7 @@ function PlatformLogo({ id }: { id: CodingProfileItem['id'] }) {
       return (
         <svg
           viewBox="0 0 24 24"
-          className="h-7 w-7"
+          className="h-8 w-8"
           fill="none"
           aria-hidden="true"
         >
@@ -46,7 +88,7 @@ function PlatformLogo({ id }: { id: CodingProfileItem['id'] }) {
       return (
         <svg
           viewBox="0 0 24 24"
-          className="h-7 w-7"
+          className="h-8 w-8"
           fill="none"
           aria-hidden="true"
         >
@@ -64,8 +106,8 @@ function PlatformLogo({ id }: { id: CodingProfileItem['id'] }) {
           />
           <path
             d="M9.5 12.25l1.5 1.25 3.5-2.75"
-            stroke="#2563EB"
-            strokeWidth="1.8"
+            stroke="#EF4444"
+            strokeWidth="1.9"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -211,48 +253,71 @@ export function Achievements() {
           </Reveal>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {CODING_PROFILES.map((profile, idx) => (
-              <Reveal key={profile.id} delayMs={idx * 65} className="flex">
-                <article className="group flex h-full w-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/[0.03] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/45 hover:bg-slate-50/50 hover:shadow-md hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-[#0B1120] dark:shadow-black/20 dark:hover:border-blue-400/50 dark:hover:bg-[#0F172A] dark:hover:shadow-black/40 sm:p-7">
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-900 transition-colors duration-200 group-hover:border-blue-500/35 group-hover:bg-blue-50/80 group-hover:text-slate-950 dark:border-slate-800 dark:bg-[#050811] dark:text-white dark:group-hover:border-blue-400/40 dark:group-hover:bg-[#16213B] dark:group-hover:text-white">
-                        <PlatformLogo id={profile.id} />
+            {CODING_PROFILES.map((profile, idx) => {
+              const accent = PLATFORM_STYLES[profile.id];
+
+              return (
+                <Reveal key={profile.id} delayMs={idx * 65} className="flex">
+                  <article
+                    className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/75 p-6 shadow-sm shadow-slate-900/[0.04] transition-all duration-200 hover:-translate-y-1 dark:border-slate-800/90 dark:from-[#0D1426] dark:to-[#080D1B] dark:shadow-xl dark:shadow-black/30 sm:p-7 ${accent.cardHover}`}
+                  >
+                    {/* Subtle top accent bar */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-70 transition-opacity duration-200 group-hover:opacity-100 ${accent.topBar}`}
+                    />
+
+                    {/* Subtle corner ambient glow */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 opacity-65 transition-opacity duration-300 group-hover:opacity-100 ${accent.aura}`}
+                    />
+
+                    <div className="relative">
+                      <div className="flex items-center justify-between gap-4">
+                        <div
+                          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-slate-900 shadow-xs transition-all duration-200 group-hover:scale-[1.04] dark:border-slate-700/80 dark:bg-[#050811] dark:text-white ${accent.logoFrameHover}`}
+                        >
+                          <PlatformLogo id={profile.id} />
+                        </div>
+                        <span className="font-mono text-xs font-medium text-slate-500 transition-colors duration-150 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">
+                          @{profile.handle}
+                        </span>
                       </div>
-                      <span className="font-mono text-xs text-slate-500 transition-colors duration-150 group-hover:text-slate-600 dark:text-slate-400 dark:group-hover:text-slate-300">
-                        @{profile.handle}
-                      </span>
+
+                      <h4 className="font-display mt-6 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        {profile.platform}
+                      </h4>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[0.95rem]">
+                        {profile.description}
+                      </p>
                     </div>
 
-                    <h4 className="font-display mt-5 text-xl font-bold tracking-tight text-slate-900 transition-colors duration-150 group-hover:text-slate-950 dark:text-white dark:group-hover:text-white">
-                      {profile.platform}
-                    </h4>
-
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 transition-colors duration-150 group-hover:text-slate-700 dark:text-slate-300 dark:group-hover:text-slate-200">
-                      {profile.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 border-t border-slate-200/80 pt-5 dark:border-slate-800/80">
-                    {profile.profileUrl ? (
-                      <a
-                        href={profile.profileUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2 text-sm font-semibold text-slate-800 transition-all duration-150 hover:border-blue-500/50 hover:bg-blue-50/90 hover:text-blue-700 focus-visible:border-blue-500 focus-visible:bg-blue-50/90 focus-visible:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-100/80 active:text-blue-800 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-[#050811] dark:text-slate-100 dark:hover:border-blue-400/60 dark:hover:bg-[#16213B] dark:hover:text-white dark:focus-visible:border-blue-400 dark:focus-visible:bg-[#16213B] dark:focus-visible:text-white dark:active:bg-[#1E293B] dark:active:text-white"
-                      >
-                        <span>Visit Profile</span>
-                        <ArrowUpRight className="h-4 w-4 opacity-75" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                        Profile link pending
-                      </span>
-                    )}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                    <div className="relative mt-7 border-t border-slate-200/80 pt-5 dark:border-slate-800/80">
+                      {profile.profileUrl ? (
+                        <a
+                          href={profile.profileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`group/link inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 whitespace-nowrap dark:border-slate-700/80 dark:bg-[#050811] dark:text-slate-100 ${accent.linkHover}`}
+                        >
+                          <span>Visit Profile</span>
+                          <ArrowUpRight
+                            className="h-4 w-4 shrink-0 opacity-75 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ) : (
+                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                          Profile link pending
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </div>
