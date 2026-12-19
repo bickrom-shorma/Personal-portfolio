@@ -63,11 +63,109 @@
   animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
 }
 
+@keyframes devProfileReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes ambientDriftLeft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(18px, -12px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes ambientDriftCenter {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-14px, 14px, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ambientDriftRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(-16px, -10px, 0) scale(1.05);
+    opacity: 0.95;
+  }
+}
+
+.dev-profile-card-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.dev-profile-card-enter {
+  animation: devProfileReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dev-logo-float-1 {
+  animation: logoFloat 5.2s ease-in-out infinite;
+}
+
+.dev-logo-float-2 {
+  animation: logoFloat 5.8s ease-in-out 0.6s infinite;
+}
+
+.dev-logo-float-3 {
+  animation: logoFloat 5.5s ease-in-out 1.2s infinite;
+}
+
+.dev-ambient-left {
+  animation: ambientDriftLeft 18s ease-in-out infinite;
+}
+
+.dev-ambient-center {
+  animation: ambientDriftCenter 22s ease-in-out infinite;
+}
+
+.dev-ambient-right {
+  animation: ambientDriftRight 20s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-in,
   .animate-hero-in-delay-1,
   .animate-hero-in-delay-2,
-  .animate-hero-in-delay-3 {
-    animation: none;
+  .animate-hero-in-delay-3,
+  .dev-profile-card-enter,
+  .dev-logo-float-1,
+  .dev-logo-float-2,
+  .dev-logo-float-3,
+  .dev-ambient-left,
+  .dev-ambient-center,
+  .dev-ambient-right {
+    animation: none !important;
+  }
+
+  .dev-profile-card-hidden {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

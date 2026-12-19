@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Award, ExternalLink, FileText, Maximize2, X } from 'lucide-react';
 import {
   CERTIFICATES,
@@ -14,40 +14,55 @@ const PLATFORM_STYLES: Record<
   {
     topBar: string;
     aura: string;
+    shimmer: string;
     cardHover: string;
     logoFrameHover: string;
+    logoFloatClass: string;
     linkHover: string;
+    arrowAccent: string;
   }
 > = {
   leetcode: {
     topBar: 'bg-gradient-to-r from-amber-500/0 via-amber-500 to-orange-500/0',
-    aura: 'bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.11),transparent_65%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(251,146,60,0.15),transparent_65%)]',
+    aura: 'bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.12),transparent_65%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(251,146,60,0.17),transparent_65%)]',
+    shimmer:
+      'bg-[radial-gradient(circle_at_bottom_left,rgba(249,115,22,0.08),transparent_60%)] dark:bg-[radial-gradient(circle_at_bottom_left,rgba(251,146,60,0.12),transparent_60%)]',
     cardHover:
-      'hover:border-amber-500/50 hover:shadow-[0_14px_32px_-12px_rgba(245,158,11,0.18)] dark:hover:border-amber-400/55 dark:hover:shadow-[0_16px_38px_-12px_rgba(245,158,11,0.20)]',
+      'hover:border-amber-500/55 hover:from-white hover:to-amber-50/30 hover:shadow-[0_18px_38px_-14px_rgba(245,158,11,0.22)] focus-within:border-amber-500/55 active:border-amber-500/60 dark:hover:border-amber-400/60 dark:hover:from-[#121625] dark:hover:to-[#0C0F19] dark:hover:shadow-[0_20px_44px_-14px_rgba(245,158,11,0.26)] dark:focus-within:border-amber-400/60 dark:active:border-amber-400/70',
     logoFrameHover:
-      'group-hover:border-amber-500/45 group-hover:bg-amber-50/80 dark:group-hover:border-amber-400/50 dark:group-hover:bg-[#1C1710]',
+      'group-hover:border-amber-500/50 group-hover:bg-amber-50/85 group-hover:shadow-[0_0_20px_-4px_rgba(245,158,11,0.35)] dark:group-hover:border-amber-400/55 dark:group-hover:bg-[#1E170F] dark:group-hover:shadow-[0_0_22px_-4px_rgba(251,146,60,0.35)]',
+    logoFloatClass: 'dev-logo-float-1',
     linkHover:
-      'hover:border-amber-500/55 hover:bg-amber-50/80 hover:text-amber-800 focus-visible:border-amber-500 focus-visible:bg-amber-50/80 focus-visible:text-amber-800 active:bg-amber-100/80 active:text-amber-900 dark:hover:border-amber-400/60 dark:hover:bg-[#1F1810] dark:hover:text-amber-200 dark:focus-visible:border-amber-400 dark:focus-visible:bg-[#1F1810] dark:focus-visible:text-amber-200 dark:active:bg-[#292015] dark:active:text-amber-100',
+      'hover:border-amber-500/60 hover:bg-amber-50/90 hover:text-amber-800 focus-visible:border-amber-500 focus-visible:bg-amber-50/90 focus-visible:text-amber-800 active:bg-amber-100/85 active:text-amber-900 dark:hover:border-amber-400/65 dark:hover:bg-[#22190F] dark:hover:text-amber-200 dark:focus-visible:border-amber-400 dark:focus-visible:bg-[#22190F] dark:focus-visible:text-amber-200 dark:active:bg-[#2B2014] dark:active:text-amber-100',
+    arrowAccent: 'group-hover/link:text-amber-600 dark:group-hover/link:text-amber-300',
   },
   codeforces: {
     topBar: 'bg-gradient-to-r from-blue-600/0 via-blue-500 to-sky-400/0',
-    aura: 'bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.11),transparent_65%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.17),transparent_65%)]',
+    aura: 'bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.12),transparent_65%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.18),transparent_65%)]',
+    shimmer:
+      'bg-[radial-gradient(circle_at_bottom_left,rgba(56,189,248,0.08),transparent_60%)] dark:bg-[radial-gradient(circle_at_bottom_left,rgba(59,130,246,0.13),transparent_60%)]',
     cardHover:
-      'hover:border-blue-500/50 hover:shadow-[0_14px_32px_-12px_rgba(37,99,235,0.18)] dark:hover:border-blue-400/55 dark:hover:shadow-[0_16px_38px_-12px_rgba(59,130,246,0.22)]',
+      'hover:border-blue-500/55 hover:from-white hover:to-blue-50/30 hover:shadow-[0_18px_38px_-14px_rgba(37,99,235,0.22)] focus-within:border-blue-500/55 active:border-blue-500/60 dark:hover:border-blue-400/60 dark:hover:from-[#101A31] dark:hover:to-[#0A101E] dark:hover:shadow-[0_20px_44px_-14px_rgba(59,130,246,0.28)] dark:focus-within:border-blue-400/60 dark:active:border-blue-400/70',
     logoFrameHover:
-      'group-hover:border-blue-500/45 group-hover:bg-blue-50/80 dark:group-hover:border-blue-400/50 dark:group-hover:bg-[#111D35]',
+      'group-hover:border-blue-500/50 group-hover:bg-blue-50/85 group-hover:shadow-[0_0_20px_-4px_rgba(37,99,235,0.35)] dark:group-hover:border-blue-400/55 dark:group-hover:bg-[#111E39] dark:group-hover:shadow-[0_0_22px_-4px_rgba(59,130,246,0.38)]',
+    logoFloatClass: 'dev-logo-float-2',
     linkHover:
-      'hover:border-blue-500/55 hover:bg-blue-50/85 hover:text-blue-700 focus-visible:border-blue-500 focus-visible:bg-blue-50/85 focus-visible:text-blue-700 active:bg-blue-100/80 active:text-blue-800 dark:hover:border-blue-400/60 dark:hover:bg-[#111D35] dark:hover:text-blue-200 dark:focus-visible:border-blue-400 dark:focus-visible:bg-[#111D35] dark:focus-visible:text-blue-200 dark:active:bg-[#172645] dark:active:text-blue-100',
+      'hover:border-blue-500/60 hover:bg-blue-50/90 hover:text-blue-700 focus-visible:border-blue-500 focus-visible:bg-blue-50/90 focus-visible:text-blue-700 active:bg-blue-100/85 active:text-blue-800 dark:hover:border-blue-400/65 dark:hover:bg-[#11203D] dark:hover:text-blue-200 dark:focus-visible:border-blue-400 dark:focus-visible:bg-[#11203D] dark:focus-visible:text-blue-200 dark:active:bg-[#172A4E] dark:active:text-blue-100',
+    arrowAccent: 'group-hover/link:text-blue-600 dark:group-hover/link:text-blue-300',
   },
   codechef: {
     topBar: 'bg-gradient-to-r from-red-500/0 via-red-500 to-rose-500/0',
-    aura: 'bg-[radial-gradient(circle_at_top_right,rgba(239,68,68,0.10),transparent_65%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(248,113,113,0.15),transparent_65%)]',
+    aura: 'bg-[radial-gradient(circle_at_top_right,rgba(239,68,68,0.11),transparent_65%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(248,113,113,0.16),transparent_65%)]',
+    shimmer:
+      'bg-[radial-gradient(circle_at_bottom_left,rgba(244,63,94,0.08),transparent_60%)] dark:bg-[radial-gradient(circle_at_bottom_left,rgba(248,113,113,0.12),transparent_60%)]',
     cardHover:
-      'hover:border-red-500/50 hover:shadow-[0_14px_32px_-12px_rgba(239,68,68,0.18)] dark:hover:border-red-400/55 dark:hover:shadow-[0_16px_38px_-12px_rgba(239,68,68,0.20)]',
+      'hover:border-red-500/55 hover:from-white hover:to-red-50/25 hover:shadow-[0_18px_38px_-14px_rgba(239,68,68,0.22)] focus-within:border-red-500/55 active:border-red-500/60 dark:hover:border-red-400/60 dark:hover:from-[#1B131D] dark:hover:to-[#0F0B14] dark:hover:shadow-[0_20px_44px_-14px_rgba(239,68,68,0.25)] dark:focus-within:border-red-400/60 dark:active:border-red-400/70',
     logoFrameHover:
-      'group-hover:border-red-500/45 group-hover:bg-red-50/80 dark:group-hover:border-red-400/50 dark:group-hover:bg-[#231217]',
+      'group-hover:border-red-500/50 group-hover:bg-red-50/85 group-hover:shadow-[0_0_20px_-4px_rgba(239,68,68,0.34)] dark:group-hover:border-red-400/55 dark:group-hover:bg-[#261217] dark:group-hover:shadow-[0_0_22px_-4px_rgba(248,113,113,0.34)]',
+    logoFloatClass: 'dev-logo-float-3',
     linkHover:
-      'hover:border-red-500/55 hover:bg-red-50/80 hover:text-red-700 focus-visible:border-red-500 focus-visible:bg-red-50/80 focus-visible:text-red-700 active:bg-red-100/80 active:text-red-800 dark:hover:border-red-400/60 dark:hover:bg-[#231217] dark:hover:text-red-200 dark:focus-visible:border-red-400 dark:focus-visible:bg-[#231217] dark:focus-visible:text-red-200 dark:active:bg-[#2E181E] dark:active:text-red-100',
+      'hover:border-red-500/60 hover:bg-red-50/90 hover:text-red-700 focus-visible:border-red-500 focus-visible:bg-red-50/90 focus-visible:text-red-700 active:bg-red-100/85 active:text-red-800 dark:hover:border-red-400/65 dark:hover:bg-[#291318] dark:hover:text-red-200 dark:focus-visible:border-red-400 dark:focus-visible:bg-[#291318] dark:focus-visible:text-red-200 dark:active:bg-[#341920] dark:active:text-red-100',
+    arrowAccent: 'group-hover/link:text-red-600 dark:group-hover/link:text-red-300',
   },
 };
 
@@ -119,6 +134,32 @@ function PlatformLogo({ id }: { id: CodingProfileItem['id'] }) {
 export function Achievements() {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const profilesRef = useRef<HTMLDivElement | null>(null);
+  const [profilesVisible, setProfilesVisible] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    const el = profilesRef.current;
+    if (!el || profilesVisible) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setProfilesVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [profilesVisible]);
 
   useEffect(() => {
     if (!selectedCert) return;
@@ -240,56 +281,86 @@ export function Achievements() {
         </div>
 
         {/* Developer Profiles Subsection */}
-        <div className="mt-16 border-t border-slate-200/80 pt-14 dark:border-slate-800/80">
-          <Reveal>
-            <div className="max-w-2xl">
-              <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">
-                Developer Profiles
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-                Explore my coding profiles and competitive programming journey.
-              </p>
-            </div>
-          </Reveal>
+        <div
+          ref={profilesRef}
+          className="relative mt-16 overflow-hidden rounded-3xl border-t border-slate-200/80 pt-14 dark:border-slate-800/80"
+        >
+          {/* Subtle animated ambient background accents */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <div className="dev-ambient-left absolute top-16 -left-12 h-64 w-64 rounded-full bg-amber-400/[0.08] blur-3xl dark:bg-amber-500/[0.09]" />
+            <div className="dev-ambient-center absolute bottom-0 left-1/2 h-64 w-80 -translate-x-1/2 rounded-full bg-blue-500/[0.08] blur-3xl dark:bg-blue-500/[0.11]" />
+            <div className="dev-ambient-right absolute top-20 -right-12 h-64 w-64 rounded-full bg-red-400/[0.07] blur-3xl dark:bg-red-500/[0.09]" />
+          </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`relative max-w-2xl ${
+              profilesVisible ? 'dev-profile-card-enter' : 'dev-profile-card-hidden'
+            }`}
+          >
+            <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">
+              Developer Profiles
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
+              Explore my coding profiles and competitive programming journey.
+            </p>
+          </div>
+
+          <div className="relative mt-8 grid grid-cols-1 gap-6 pb-2 md:grid-cols-2 lg:grid-cols-3">
             {CODING_PROFILES.map((profile, idx) => {
               const accent = PLATFORM_STYLES[profile.id];
+              const staggerDelay = `${100 + idx * 120}ms`;
 
               return (
-                <Reveal key={profile.id} delayMs={idx * 65} className="flex">
+                <div
+                  key={profile.id}
+                  style={profilesVisible ? { animationDelay: staggerDelay } : undefined}
+                  className={`flex ${
+                    profilesVisible ? 'dev-profile-card-enter' : 'dev-profile-card-hidden'
+                  }`}
+                >
                   <article
-                    className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/75 p-6 shadow-sm shadow-slate-900/[0.04] transition-all duration-200 hover:-translate-y-1 dark:border-slate-800/90 dark:from-[#0D1426] dark:to-[#080D1B] dark:shadow-xl dark:shadow-black/30 sm:p-7 ${accent.cardHover}`}
+                    className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white bg-gradient-to-b from-white to-slate-50/80 p-6 shadow-sm shadow-slate-900/[0.04] transition-[transform,border-color,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform hover:-translate-y-1.5 active:-translate-y-0.5 dark:border-slate-800/90 dark:bg-[#0B1120] dark:from-[#0D1426] dark:to-[#080D1B] dark:shadow-xl dark:shadow-black/30 sm:p-7 ${accent.cardHover}`}
                   >
                     {/* Subtle top accent bar */}
                     <div
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-70 transition-opacity duration-200 group-hover:opacity-100 ${accent.topBar}`}
+                      className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] scale-x-75 opacity-60 transition-[transform,opacity] duration-300 ease-out group-hover:scale-x-100 group-hover:opacity-100 ${accent.topBar}`}
                     />
 
-                    {/* Subtle corner ambient glow */}
+                    {/* Subtle corner ambient glows */}
                     <div
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-0 opacity-65 transition-opacity duration-300 group-hover:opacity-100 ${accent.aura}`}
+                      className={`pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100 ${accent.aura}`}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${accent.shimmer}`}
                     />
 
                     <div className="relative">
                       <div className="flex items-center justify-between gap-4">
                         <div
-                          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-slate-900 shadow-xs transition-all duration-200 group-hover:scale-[1.04] dark:border-slate-700/80 dark:bg-[#050811] dark:text-white ${accent.logoFrameHover}`}
+                          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-slate-900 shadow-xs transition-[transform,border-color,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] dark:border-slate-700/80 dark:bg-[#050811] dark:text-white ${accent.logoFrameHover}`}
                         >
-                          <PlatformLogo id={profile.id} />
+                          <span
+                            className={`inline-flex transition-transform duration-300 ease-out group-hover:scale-110 ${accent.logoFloatClass}`}
+                          >
+                            <PlatformLogo id={profile.id} />
+                          </span>
                         </div>
-                        <span className="font-mono text-xs font-medium text-slate-500 transition-colors duration-150 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">
+                        <span className="font-mono text-xs font-medium text-slate-500 transition-colors duration-200 group-hover:text-slate-800 dark:text-slate-400 dark:group-hover:text-slate-200">
                           @{profile.handle}
                         </span>
                       </div>
 
-                      <h4 className="font-display mt-6 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                      <h4 className="font-display mt-6 text-2xl font-bold tracking-tight text-slate-900 transition-colors duration-200 dark:text-white dark:group-hover:text-white">
                         {profile.platform}
                       </h4>
 
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[0.95rem]">
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 transition-colors duration-200 group-hover:text-slate-700 dark:text-slate-300 dark:group-hover:text-slate-200 sm:text-[0.95rem]">
                         {profile.description}
                       </p>
                     </div>
@@ -300,11 +371,11 @@ export function Achievements() {
                           href={profile.profileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`group/link inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 whitespace-nowrap dark:border-slate-700/80 dark:bg-[#050811] dark:text-slate-100 ${accent.linkHover}`}
+                          className={`group/link inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-[transform,border-color,background-color,color,box-shadow] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 whitespace-nowrap dark:border-slate-700/80 dark:bg-[#050811] dark:text-slate-100 ${accent.linkHover}`}
                         >
                           <span>Visit Profile</span>
                           <ArrowUpRight
-                            className="h-4 w-4 shrink-0 opacity-75 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                            className={`h-4 w-4 shrink-0 opacity-75 transition-[transform,color,opacity] duration-200 ease-out group-hover:translate-x-0.5 group-hover/link:translate-x-1 group-hover/link:-translate-y-0.5 group-hover/link:opacity-100 ${accent.arrowAccent}`}
                             aria-hidden="true"
                           />
                         </a>
@@ -315,7 +386,7 @@ export function Achievements() {
                       )}
                     </div>
                   </article>
-                </Reveal>
+                </div>
               );
             })}
           </div>
