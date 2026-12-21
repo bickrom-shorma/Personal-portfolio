@@ -47,19 +47,19 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl text-left">
-          <p className="animate-hero-in font-mono text-xs font-semibold tracking-widest text-blue-600 dark:text-blue-400">
+          <p className="animate-hero-in font-mono text-xs font-semibold tracking-[0.18em] text-blue-600 dark:text-blue-400 sm:text-[0.8125rem]">
             {PROFILE.heroKicker}
           </p>
 
-          <h1 className="animate-hero-in-delay-1 font-display mt-5 text-5xl font-bold tracking-tight text-balance text-slate-900 dark:text-white sm:text-6xl lg:text-[4.75rem] lg:leading-[1.03]">
+          <h1 className="animate-hero-in-delay-1 font-display mt-5 text-5xl font-bold tracking-[-0.03em] text-balance text-slate-900 dark:text-white sm:text-6xl lg:text-[5rem] lg:leading-[1.02]">
             {PROFILE.title}
           </h1>
 
-          <p className="animate-hero-in-delay-1 font-display mt-6 max-w-2xl text-xl font-semibold leading-snug text-balance text-slate-800 dark:text-slate-100 sm:text-2xl">
+          <p className="animate-hero-in-delay-1 font-display mt-5 max-w-2xl text-2xl font-semibold leading-[1.25] tracking-[-0.015em] text-balance text-slate-800 dark:text-slate-100 sm:text-[1.75rem]">
             {PROFILE.heroSupporting}
           </p>
 
-          <p className="animate-hero-in-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
+          <p className="animate-hero-in-delay-2 mt-6 max-w-[62ch] text-base leading-[1.78] text-slate-600 dark:text-slate-300 sm:text-[1.0625rem]">
             {PROFILE.heroDescription}
           </p>
 

@@ -4,9 +4,9 @@ export const PROFILE = {
   title: 'Software Engineer',
   heroKicker: "HELLO, I'M BICKROM SHORMA",
   heroSupporting:
-    'Building Modern Software Experiences & Exploring Intelligent Technologies.',
+    'Designing and Building Innovative Software Solutions.',
   heroDescription:
-    'I am a Software Engineering student passionate about building practical software solutions and exploring the possibilities of Artificial Intelligence and Machine Learning.',
+    "I'm a Software Engineering student passionate about developing impactful software applications, solving real-world problems, and exploring the potential of Artificial Intelligence and Machine Learning. I strive to combine creativity, technical knowledge, and continuous learning to build meaningful technology solutions.",
   location: 'Dhaka, Bangladesh',
   email: 'bickrombickrom21@gmail.com',
   githubUrl: 'https://github.com/bickrom-shorma',
