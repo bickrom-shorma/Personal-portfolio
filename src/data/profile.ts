@@ -3,10 +3,7 @@ export const PROFILE = {
   name: 'Bickrom Shorma',
   title: 'Software Engineer',
   heroKicker: "HELLO, I'M BICKROM SHORMA",
-  heroSupporting:
-    'Designing and Building Innovative Software Solutions.',
-  heroDescription:
-    "I'm a Software Engineering student passionate about developing impactful software applications, solving real-world problems, and exploring the potential of Artificial Intelligence and Machine Learning. I strive to combine creativity, technical knowledge, and continuous learning to build meaningful technology solutions.",
+  heroSupporting: 'Engineering Innovative Software Solutions.',
   location: 'Dhaka, Bangladesh',
   email: 'bickrombickrom21@gmail.com',
   githubUrl: 'https://github.com/bickrom-shorma',

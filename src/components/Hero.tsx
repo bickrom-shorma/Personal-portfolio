@@ -55,15 +55,11 @@ export function Hero() {
             {PROFILE.title}
           </h1>
 
-          <p className="animate-hero-in-delay-1 font-display mt-5 max-w-2xl text-2xl font-semibold leading-[1.25] tracking-[-0.015em] text-balance text-slate-800 dark:text-slate-100 sm:text-[1.75rem]">
+          <p className="animate-hero-in-delay-1 font-display mt-6 max-w-3xl text-2xl font-medium leading-[1.28] tracking-[-0.02em] text-balance text-slate-700 dark:text-slate-200 sm:text-3xl lg:text-[2.125rem]">
             {PROFILE.heroSupporting}
           </p>
 
-          <p className="animate-hero-in-delay-2 mt-6 max-w-[62ch] text-base leading-[1.78] text-slate-600 dark:text-slate-300 sm:text-[1.0625rem]">
-            {PROFILE.heroDescription}
-          </p>
-
-          <div className="animate-hero-in-delay-2 mt-9 flex flex-wrap items-center justify-start gap-4">
+          <div className="animate-hero-in-delay-2 mt-10 flex flex-wrap items-center justify-start gap-4 sm:mt-11">
             <a
               href="#projects"
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 whitespace-nowrap shrink-0 dark:hover:bg-blue-500"
