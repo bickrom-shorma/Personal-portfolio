@@ -1,3 +1,12 @@
+/**
+ * Update `filePath` whenever you upload or move your resume PDF (e.g. '/resume.pdf' for `public/resume.pdf`,
+ * or an external HTTPS PDF URL).
+ */
+export const RESUME_CONFIG = {
+  filePath: '/resume.pdf',
+  downloadFileName: 'Bickrom_Shorma_Resume.pdf',
+} as const;
+
 export const PROFILE = {
   brand: 'BICKROM.SHORMA',
   name: 'Bickrom Shorma',
@@ -11,7 +20,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/bickrom-shorma/',
   linkedinHandle: 'in/bickrom-shorma',
   portraitPath: '/assets/aistudio/image_28fc1da8.png',
-  resumePath: '/resume.pdf',
+  resumePath: RESUME_CONFIG.filePath,
   education: {
     institution: 'Daffodil International University',
     department: 'Software Engineering',
