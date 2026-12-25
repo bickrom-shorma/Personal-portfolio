@@ -23,7 +23,7 @@ export function Hero() {
       // Fallback handled below
     }
     setResumeHint(
-      'Resume PDF not uploaded yet — place your file at public/resume.pdf to enable direct download.'
+      'My updated resume PDF will be available to download soon.'
     );
     const resumeSection = document.getElementById('resume');
     if (resumeSection) {
@@ -34,7 +34,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[78vh] items-center overflow-hidden border-b border-slate-200/80 bg-white py-20 dark:border-slate-800/80 dark:bg-[#050811] sm:py-28 lg:py-32"
+      className="relative flex min-h-[78vh] scroll-mt-16 items-center overflow-hidden border-b border-slate-200/80 bg-white py-20 dark:border-slate-800/80 dark:bg-[#050811] sm:py-28 lg:py-32"
     >
       <div
         aria-hidden="true"

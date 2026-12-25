@@ -7,12 +7,12 @@ export function DeveloperProfiles() {
   return (
     <section
       id="github"
-      className="border-b border-slate-200/80 bg-white py-16 dark:border-slate-800/80 dark:bg-[#050811] sm:py-24 lg:py-28"
+      className="scroll-mt-16 border-b border-slate-200/80 bg-white py-16 dark:border-slate-800/80 dark:bg-[#050811] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            index="06. Developer Profiles"
+            index="06."
             title="GitHub &amp; LinkedIn"
             subtitle="Inspect my repositories, commit history, and professional profile across engineering platforms."
           />
@@ -36,8 +36,9 @@ export function DeveloperProfiles() {
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
                   Browse source code, project architectures, and ongoing software experiments including{' '}
-                  <span className="font-medium text-slate-900 dark:text-white">GovService-BD</span> and{' '}
-                  <span className="font-medium text-slate-900 dark:text-white">Cancer-Prediction-ML</span>.
+                  <span className="font-medium text-slate-900 dark:text-white">GovService-BD</span>,{' '}
+                  <span className="font-medium text-slate-900 dark:text-white">Cancer-Prediction-ML</span>, and{' '}
+                  <span className="font-medium text-slate-900 dark:text-white">MindTrack</span>.
                 </p>
               </div>
 

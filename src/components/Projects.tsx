@@ -7,7 +7,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="border-b border-slate-200/80 bg-white py-16 transition-colors duration-200 dark:border-slate-800/80 dark:bg-[#050811] sm:py-24 lg:py-28"
+      className="scroll-mt-16 border-b border-slate-200/80 bg-white py-16 transition-colors duration-200 dark:border-slate-800/80 dark:bg-[#050811] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -20,7 +20,11 @@ export function Projects() {
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, idx) => (
-            <Reveal key={project.id} delayMs={idx * 70} className="flex">
+            <Reveal
+              key={project.id}
+              delayMs={idx * 70}
+              className={`flex ${idx === PROJECTS.length - 1 ? 'md:col-span-2 lg:col-span-1' : ''}`}
+            >
               <article className="group flex h-full w-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-sm shadow-slate-900/[0.03] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/45 hover:bg-white hover:shadow-md hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-[#0B1120] dark:shadow-black/20 dark:hover:border-blue-400/50 dark:hover:bg-[#0F172A] dark:hover:shadow-black/40 sm:p-7">
                 <div>
                   <p className="text-xs font-semibold tracking-wide text-blue-600 dark:text-blue-400">

@@ -1,6 +1,6 @@
 # Bickrom Shorma — Software Engineer Portfolio
 
-Personal developer portfolio website for **Bickrom Shorma**, Software Engineering undergraduate at Daffodil International University focused on full-stack web development, Artificial Intelligence, and Machine Learning.
+Personal developer portfolio website for **Bickrom Shorma**, Software Engineering student at Daffodil International University focused on full-stack web development, Artificial Intelligence, and Machine Learning.
 
 ## Tech Stack
 
@@ -13,18 +13,16 @@ Personal developer portfolio website for **Bickrom Shorma**, Software Engineerin
 
 ```text
 public/
-  images/
-    profile-placeholder.png   # Replace with your personal portrait photograph
-  resume.pdf                  # Add your actual resume PDF here
+  assets/aistudio/            # Profile portrait & certificate images/PDF
+  resume.pdf                  # Place your real resume PDF here after deployment
 src/
-  assets/images/              # Generated project showcase visuals
-  components/                 # Modular UI sections (Navbar, Hero, About, etc.)
+  components/                 # Modular sections (Navbar, Hero, About, etc.)
   context/ThemeContext.tsx    # Dark/Light theme provider with localStorage
   data/
-    profile.ts                # Personal details & navigation links
+    profile.ts                # Personal details, navigation, & RESUME_CONFIG
     skills.ts                 # Categorized technical skills
     projects.ts               # Featured project entries
-    achievements.ts           # Verified certifications & awards list
+    achievements.ts           # Verified certificates & coding profiles
   App.tsx
   index.css
   main.tsx
@@ -32,38 +30,20 @@ src/
 
 ## Running Locally
 
-1. **Install dependencies**
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run lint     # TypeScript check
+npm run build    # Production build to dist/
+npm run preview  # Preview production build locally
+```
 
-   ```bash
-   npm install
-   ```
+## Updating Content & Uploading Your Resume
 
-2. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-   The application runs on `http://localhost:3000`.
-
-3. **Create a production build**
-
-   ```bash
-   npm run build
-   ```
-
-4. **Preview the production build locally**
-
-   ```bash
-   npm run preview
-   ```
-
-## Customizing Assets & Content
-
-- **Profile Photo**: Replace `public/images/profile-placeholder.png` with your own photograph (keeping the same filename).
-- **Resume PDF**: Place your resume file at `public/resume.pdf`. The **Download Resume** and **View Resume** buttons will automatically open and download it.
-- **Projects**: Add new entries to `PROJECTS` in `src/data/projects.ts`. If you include a `liveUrl`, a **Live Demo** button will appear automatically.
-- **Achievements & Certifications**: Add verified entries to `ACHIEVEMENTS` in `src/data/achievements.ts`.
+- **Resume PDF**: Upload your real PDF to `public/resume.pdf` (or update `RESUME_CONFIG.filePath` and `RESUME_CONFIG.downloadFileName` in `src/data/profile.ts`). The **View CV**, **Download CV**, and inline PDF viewer enable automatically once the PDF is served with `application/pdf`.
+- **Profile Photo**: Update `PROFILE.portraitPath` in `src/data/profile.ts`.
+- **Projects**: Edit `PROJECTS` in `src/data/projects.ts`.
+- **Certificates & Coding Profiles**: Edit `CERTIFICATES` and `CODING_PROFILES` in `src/data/achievements.ts`.
 
 ## Deploying to GitHub & Vercel
 

@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '../data/profile';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Navbar() {
+  const headerRef = useRef<HTMLElement | null>(null);
   const [activeSection, setActiveSection] = useState<string>('home');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -55,6 +56,22 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
+      const target = e.target as Node | null;
+      if (headerRef.current && target && !headerRef.current.contains(target)) {
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown, { passive: true });
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+    };
+  }, [mobileOpen]);
+
   const handleNavClick = (id: string) => {
     setActiveSection(id);
     setMobileOpen(false);
@@ -62,6 +79,7 @@ export function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-40 transition-all duration-200 ${
         scrolled
           ? 'border-b border-slate-200/80 bg-white/90 shadow-xs backdrop-blur-md dark:border-slate-800/80 dark:bg-[#050811]/90'
@@ -82,7 +100,7 @@ export function Navbar() {
         <div className="flex items-center gap-4 lg:gap-6">
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-6"
+            className="hidden lg:flex items-center gap-3.5 xl:gap-5.5"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -92,7 +110,7 @@ export function Navbar() {
                   href={`#${item.id}`}
                   onClick={() => handleNavClick(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
+                  className={`relative py-1.5 text-[13.5px] xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400 ${
                     isActive
                       ? 'text-blue-600 dark:text-blue-400'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'

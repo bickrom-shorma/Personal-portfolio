@@ -37,7 +37,7 @@ export function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-slate-200/80 bg-slate-50/75 py-20 transition-colors duration-200 dark:border-slate-800/80 dark:bg-[#070B16] sm:py-28 lg:py-36"
+      className="relative scroll-mt-16 overflow-hidden border-b border-slate-200/80 bg-slate-50/70 py-20 transition-colors duration-200 dark:border-slate-800/80 dark:bg-[#080D1A] sm:py-28 lg:py-36"
     >
       {/* Subtle atmospheric background accents */}
       <div

@@ -17,7 +17,7 @@ export function Footer() {
             </p>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400"
+              className="mt-3 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-slate-700 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-slate-300 dark:hover:text-blue-400 dark:focus-visible:outline-blue-400"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>{PROFILE.email}</span>
@@ -33,7 +33,7 @@ export function Footer() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+                    className="rounded-sm transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:hover:text-blue-400 dark:focus-visible:outline-blue-400"
                   >
                     {item.label}
                   </a>
@@ -48,7 +48,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-500/50 hover:text-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-300 dark:hover:border-blue-400/50 dark:hover:text-blue-400"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-500/50 hover:bg-blue-50/70 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-300 dark:hover:border-blue-400/50 dark:hover:bg-[#11203D] dark:hover:text-blue-300 dark:focus-visible:outline-blue-400"
             >
               <Github className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -57,7 +57,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-500/50 hover:text-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-300 dark:hover:border-blue-400/50 dark:hover:text-blue-400"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-500/50 hover:bg-blue-50/70 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-300 dark:hover:border-blue-400/50 dark:hover:bg-[#11203D] dark:hover:text-blue-300 dark:focus-visible:outline-blue-400"
             >
               <Linkedin className="h-4 w-4" aria-hidden="true" />
             </a>

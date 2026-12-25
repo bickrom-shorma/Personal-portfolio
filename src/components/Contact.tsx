@@ -29,7 +29,7 @@ export function Contact() {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -78,17 +78,18 @@ export function Contact() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
+      setCopyStatus('copied');
+      window.setTimeout(() => setCopyStatus('idle'), 2000);
     } catch {
-      setCopiedEmail(false);
+      setCopyStatus('error');
+      window.setTimeout(() => setCopyStatus('idle'), 3000);
     }
   };
 
   return (
     <section
       id="contact"
-      className="bg-white py-16 dark:bg-[#050811] sm:py-24 lg:py-28"
+      className="scroll-mt-16 bg-white py-16 dark:bg-[#050811] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
@@ -109,7 +110,7 @@ export function Contact() {
                   <dd className="mt-1 flex flex-wrap items-center gap-2">
                     <a
                       href={`mailto:${PROFILE.email}`}
-                      className="text-sm font-semibold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400 break-all"
+                      className="rounded-sm text-sm font-semibold text-slate-900 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-white dark:hover:text-blue-400 dark:focus-visible:outline-blue-400 break-all"
                     >
                       {PROFILE.email}
                     </a>
@@ -117,21 +118,29 @@ export function Contact() {
                       type="button"
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-blue-500/50 hover:text-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-300 dark:hover:border-blue-400/50 dark:hover:text-blue-400"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-500/50 hover:bg-blue-50/70 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-300 dark:hover:border-blue-400/50 dark:hover:bg-[#11203D] dark:hover:text-white dark:focus-visible:outline-blue-400"
                     >
-                      {copiedEmail ? (
+                      {copyStatus === 'copied' ? (
                         <>
-                          <Check className="h-3 w-3" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="h-3 w-3" aria-hidden="true" />
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Copy</span>
                         </>
                       )}
                     </button>
                   </dd>
+                  {copyStatus === 'error' && (
+                    <p
+                      role="status"
+                      className="mt-1.5 text-xs font-medium text-amber-700 dark:text-amber-300"
+                    >
+                      Could not copy automatically — please select the email address.
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -153,7 +162,7 @@ export function Contact() {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-blue-500/50 hover:text-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-200 dark:hover:border-blue-400/50 dark:hover:text-blue-400"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-blue-500/50 hover:bg-blue-50/70 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-200 dark:hover:border-blue-400/50 dark:hover:bg-[#11203D] dark:hover:text-white dark:focus-visible:outline-blue-400"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 <span>GitHub</span>
@@ -162,7 +171,7 @@ export function Contact() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-blue-500/50 hover:text-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-200 dark:hover:border-blue-400/50 dark:hover:text-blue-400"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-blue-500/50 hover:bg-blue-50/70 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-200 dark:hover:border-blue-400/50 dark:hover:bg-[#11203D] dark:hover:text-white dark:focus-visible:outline-blue-400"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                 <span>LinkedIn</span>
@@ -306,7 +315,7 @@ export function Contact() {
 
               <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Opens your email app via <code className="font-mono">mailto:</code> — no server storage.
+                  Opens your default email app with your message pre-filled.
                 </p>
                 <button
                   type="submit"
