@@ -7,7 +7,6 @@ import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
 import { Achievements } from './components/Achievements';
 import { DeveloperProfiles } from './components/DeveloperProfiles';
-import { Resume } from './components/Resume';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
@@ -31,7 +30,6 @@ export default function App() {
           <Projects />
           <Achievements />
           <DeveloperProfiles />
-          <Resume />
           <Contact />
         </main>
         <Footer />
